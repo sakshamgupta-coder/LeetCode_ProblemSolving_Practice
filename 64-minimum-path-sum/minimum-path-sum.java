@@ -1,18 +1,16 @@
 class Solution {
     public int minPathSum(int[][] grid) {
-        int dp[][]=new int[grid.length][grid[0].length];
-        for(int row[]:dp)Arrays.fill(row,-1);
-
-        return m(0,0,grid,dp);
+        int n=grid.length,m=grid[0].length;
+        int dp[][]=new int[n][m];
+        dp[0]=grid[0];
+        for(int i=1;i<n;i++)dp[i][0]=dp[i-1][0]+grid[i][0];
+        for(int j=1;j<m;j++)dp[0][j]=dp[0][j-1]+grid[0][j];
+        for(int i=1;i<n;i++){
+            for(int j=1;j<m;j++){
+               dp[i][j]=grid[i][j]+Math.min(dp[i-1][j],dp[i][j-1]);
+            }
+        }
+        return dp[n-1][m-1];
         
-    }
-    private int m(int i,int j,int grid[][],int dp[][]){
-        if(i>=grid.length||j>=grid[0].length)return Integer.MAX_VALUE;
-        if(i==grid.length-1 && j==grid[0].length-1)return grid[i][j];
-        if(dp[i][j]!=-1)return dp[i][j];
-
-        return  dp[i][j]=grid[i][j]+Math.min(m(i+1,j,grid,dp),m(i,j+1,grid,dp));
-        
-       
     }
 }
