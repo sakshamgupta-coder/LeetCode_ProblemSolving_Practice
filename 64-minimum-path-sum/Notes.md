@@ -1,1 +1,1 @@
-<h2>minimum-path-sum Notes</h2><hr>[ Time taken: 16m 15s ]
+<h2>minimum-path-sum Notes</h2><hr>[ Time taken: 6m 31s ]
