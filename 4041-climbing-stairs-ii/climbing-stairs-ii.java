@@ -1,26 +1,16 @@
 class Solution {
     public int climbStairs(int n, int[] costs) {
+        if(n==1)return costs[0]+1;
+        
       int dp[]=new int[n+1];
-      Arrays.fill(dp,-1);
-      return c(n,costs,dp);
+      dp[0]=0;
+      dp[1]=costs[0]+1;
+      dp[2]=Math.min(costs[1]+4,dp[1]+costs[1]+1);
+      for(int i=3;i<=n;i++){
+        dp[i]=Math.min(costs[i-1]+1+dp[i-1],Math.min(costs[i-1]+4+dp[i-2],costs[i-1]+9+dp[i-3]));
+      }
+     
+      return dp[n];
           
-    }
-    private int c(int n,int costs[],int dp[]){
-
-    if(n==0)return 0;
-    if(dp[n]!=-1)return dp[n];
-        
-        int one=costs[n-1]+1+c(n-1,costs,dp);
-        int t=Integer.MAX_VALUE;
-        int th=Integer.MAX_VALUE;
-        if(n>=2){
-            t=costs[n-1]+4+c(n-2,costs,dp);
-        }
-        if(n>=3)
-            th=costs[n-1]+9+c(n-3,costs,dp);
-    
-        return  dp[n]=Math.min(one,Math.min(t,th));
-
-        
     }
 }
