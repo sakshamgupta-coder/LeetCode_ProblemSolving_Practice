@@ -1,1 +1,1 @@
-<h2>unique-paths Notes</h2><hr>[ Time taken: 15m 20s ]
+<h2>unique-paths Notes</h2><hr>[ Time taken: 1m 48s ]
