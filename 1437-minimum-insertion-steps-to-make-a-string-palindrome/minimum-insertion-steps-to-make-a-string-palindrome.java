@@ -1,23 +1,19 @@
 class Solution {
     public int minInsertions(String s) {
-        int n = s.length();
-        String rev = new StringBuilder(s).reverse().toString();
-        int dp[][] = new int[n + 1][n + 1];
-        int lcs = lcs(s, rev, dp);
-        return n-lcs;
-    }
+       int n=s.length();
+       int dp[][]=new int [n+1][n+1];
+       String rev=new StringBuilder(s).reverse().toString();
 
-    private int lcs(String s1, String s2, int dp[][]) {
-      for (int i = 1; i <= s1.length(); i++) {
-            for (int j = 1; j <=s2.length(); j++) {
-                if (s1.charAt(i - 1) == s2.charAt(j - 1)) {
-                    dp[i][j] = 1 + dp[i - 1][j - 1];
-                } else {
-                    dp[i][j] = Math.max(dp[i - 1][j], dp[i][j - 1]);
-                }
-                
+       for(int i=1;i<=n;i++){
+        for(int j=1;j<n+1;j++){
+            if(s.charAt(i-1)==rev.charAt(j-1)){
+                dp[i][j]=1+dp[i-1][j-1];
+            }
+            else{
+                dp[i][j]=Math.max(dp[i-1][j],dp[i][j-1]);
             }
         }
-        return dp[s1.length()][s2.length()];
+       }  
+       return Math.abs(n-dp[n][n]);
     }
 }
